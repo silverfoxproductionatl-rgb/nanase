@@ -130,11 +130,11 @@ def shell(lang, key, title, desc, main, extra_head=""):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{BASE}{p}">
 <meta property="og:locale" content="{"en_US" if lang == "en" else "ja_JP"}">
-<meta name="theme-color" content="#0e0c0d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{r("assets/img/favicon.svg")}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="{css}">
 {extra_head}
 </head>
@@ -183,7 +183,7 @@ def top(lang):
 <p class="lead">{e(lead)}</p>
 <div class="hero-actions"><a class="btn red" href="{r("live")}">{L(lang, "ライブ日程", "LIVE SCHEDULE")}</a><a class="btn" href="{r("news")}">{L(lang, "最新情報", "LATEST NEWS")}</a></div>
 {feat}</div>
-<div class="ph hero-photo" role="img" aria-label="{L(lang, "メインビジュアル（写真差し替え予定）", "Main visual (photo to be supplied)")}"><span class="moon" aria-hidden="true"></span>{ph("PHOTO", L(lang, "メインビジュアル差し替え予定／推奨 4:5 縦", "Main visual to be supplied / 4:5 portrait"))}</div>
+<div class="ph hero-photo" role="img" aria-label="{L(lang, "メインビジュアル（写真差し替え予定）", "Main visual (photo to be supplied)")}"><span class="moon" aria-hidden="true"></span>{ph("PHOTO", L(lang, "メインビジュアル差し替え予定／推奨 16:9 横", "Main visual to be supplied / 16:9 landscape"))}</div>
 </div></div></section>'''
     news = sec("news", "NEWS", L(lang, "最新情報", "LATEST"), '<ul class="grid g4">' + "".join(news_card(n, lang) for n in NEWS[:4]) + "</ul>", (r("news"), L(lang, "すべて見る", "VIEW ALL")))
     live = sec("live", "LIVE", L(lang, "ライブ・イベント", "SHOWS AND EVENTS"), '<ul class="grid g3">' + "".join(ticket(lv, lang) for lv in LIVES) + "</ul>", (r("live"), L(lang, "スケジュール", "SCHEDULE")))
@@ -278,7 +278,7 @@ css = open(SRC + "/style.css", encoding="utf-8").read(); js = open(SRC + "/main.
 VER = hashlib.sha1((css + js).encode()).hexdigest()[:10]
 open(OUT + "/assets/css/style.css", "w", encoding="utf-8").write(css)
 open(OUT + "/assets/js/main.js", "w", encoding="utf-8").write(js)
-open(OUT + "/assets/img/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0e0c0d"/><text x="32" y="47" font-family="Impact,Anton,sans-serif" font-size="40" text-anchor="middle" fill="#d7263d">N</text></svg>')
+open(OUT + "/assets/img/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1d1d1f"/><text x="32" y="45" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="34" text-anchor="middle" fill="#fff">N</text></svg>')
 for lang in ("ja", "en"):
     for key, _ in PAGES:
         p = url(lang, key)
@@ -288,7 +288,7 @@ for lang in ("ja", "en"):
 nf = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
 open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(
     '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 | AIKAWA NANASE</title>'
-    '<style>body{margin:0;background:#0e0c0d;color:#f2ece4;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:#d7263d}</style></head>'
+    '<style>body{margin:0;background:#fff;color:#1d1d1f;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:#0066cc}</style></head>'
     '<body><div><p style="font-size:64px;margin:0">404</p><p>ページが見つかりません / Page not found</p><p><a href="/nanase/">TOP</a> ・ <a href="/nanase/en/">EN</a></p></div></body></html>')
 open(OUT + "/robots.txt", "w").write("# Proposal site: keep out of search results\nUser-agent: *\nDisallow: /\n")
 open(OUT + "/.nojekyll", "w").write("")
